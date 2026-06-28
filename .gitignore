@@ -1,0 +1,59 @@
+# Build artifacts
+build/
+dist/
+*.spec
+*.egg-info/
+*.egg
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs & Reports
+reports/*.html
+reports/*.json
+reports/*.pdf
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Database (if any local)
+*.db
+*.sqlite
+*.sqlite3
+
+# Node (if frontend added later)
+node_modules/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*

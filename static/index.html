@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSecure Auditor — Security Framework</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">WSA</div>
+      <div>
+        <h1>WebSecure Auditor</h1>
+        <div class="subtitle">Web Application Security Framework</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="status-dot"></span>
+      <span class="status-text">Connected</span>
+      <span class="version-badge">v2.0.0</span>
+    </div>
+  </header>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container"></div>
+
+  <!-- SCAN FORM -->
+  <section class="scan-form">
+    <h2>New Security Audit</h2>
+    <p>Enter a target URL to scan for security vulnerabilities, misconfigurations, and risks.</p>
+    <div class="input-group">
+      <input type="text" id="targetInput" placeholder="https://example.com" autocomplete="url" spellcheck="false">
+      <button class="btn btn-primary" id="scanBtn">Start Scan</button>
+    </div>
+    <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <span style="font-size:0.75rem;color:var(--text-muted)">Quick targets:</span>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('targetInput').value='https://example.com'">example.com</button>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('targetInput').value='https://httpbin.org'">httpbin.org</button>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('targetInput').value='https://owasp.org'">owasp.org</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="progress-section" id="progressSection">
+    <div class="progress-header">
+      <span class="label">Scan Progress <span id="scanStatus"></span></span>
+      <span class="pct" id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-message" id="progressMessage">Initializing...</div>
+    <div style="margin-top:0.75rem">
+      <button class="btn btn-danger btn-sm" onclick="cancelScan()">Cancel Scan</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportReport('json')">Export JSON</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportReport('html')">Export HTML</button>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <div class="metrics-grid"></div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- FINDINGS -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>⚠ Findings</h3>
+        <span class="count">0 finding(s)</span>
+      </div>
+      <div class="panel-body" style="max-height:600px;padding:0">
+        <table class="findings-table">
+          <thead>
+            <tr>
+              <th style="width:80px">Severity</th>
+              <th>Finding</th>
+              <th style="width:100px">Category</th>
+              <th style="width:90px">CVE</th>
+              <th style="width:50px;text-align:center">CVSS</th>
+            </tr>
+          </thead>
+          <tbody class="findings-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+      <!-- CHARTS -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>📊 Severity Distribution</h3>
+        </div>
+        <div class="chart-container">
+          <div class="bar-chart"></div>
+        </div>
+      </div>
+
+      <!-- ENGINE STATUS -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🔌 Engine Status</h3>
+        </div>
+        <div class="panel-body">
+          <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.5rem" id="engineStatus">Loading...</div>
+          <div id="pluginList"></div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>📋 Scan History</h3>
+          <span class="count" id="completedScansCount">0</span>
+        </div>
+        <div class="panel-body">
+          <div class="history-list">
+            <div class="empty-state">
+              <h4>No scans yet</h4>
+              <p>Run a scan to see history here</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;padding:2rem 0;color:var(--text-muted);font-size:0.8rem">
+    WebSecure Auditor v2.0.0 — Web Application Security Framework
+  </div>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <h2>Finding Details</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
